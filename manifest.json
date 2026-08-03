@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Claude Usage",
+  "version": "1.0",
+  "description": "Shows your Claude.ai session usage and reset countdown in a small floating badge.",
+  "permissions": ["storage"],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "claude-usage-badge@local"
+    }
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "48": "src/icons/icon-48.png",
+      "128": "src/icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "48": "src/icons/icon-48.png",
+    "128": "src/icons/icon-128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://claude.ai/*"],
+      "css": ["src/styles/badge.css"],
+      "js": [
+        "src/content/utils.js",
+        "src/content/storage.js",
+        "src/content/api.js",
+        "src/content/badge.js",
+        "src/content/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
