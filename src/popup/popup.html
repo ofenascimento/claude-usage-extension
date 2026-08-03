@@ -6,15 +6,30 @@
 </head>
 <body>
   <div class="popup-container">
-    <div class="popup-title">Claude Usage</div>
-    <div class="popup-subtitle">Extension settings</div>
+    <div class="popup-header">
+      <div class="popup-title">Claude Usage</div>
+      <div class="popup-subtitle">Extension settings</div>
+    </div>
 
-    <div class="toggle-row">
-      <span class="toggle-label">Show badge</span>
-      <label class="switch">
-        <input type="checkbox" id="toggle-visibility" />
-        <span class="slider"></span>
-      </label>
+    <div class="setting-block">
+      <div class="setting-row">
+        <span class="setting-label-inline">Show badge</span>
+        <label class="switch">
+          <input type="checkbox" id="toggle-visibility" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="setting-block">
+      <span class="setting-label">Badge position</span>
+
+      <div class="position-grid">
+        <button class="position-card" data-position="top-left">Top left</button>
+        <button class="position-card" data-position="top-right">Top right</button>
+        <button class="position-card" data-position="bottom-left">Bottom left</button>
+        <button class="position-card" data-position="bottom-right">Bottom right</button>
+      </div>
     </div>
   </div>
   <script src="popup.js"></script>

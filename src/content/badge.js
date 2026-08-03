@@ -4,7 +4,8 @@ function ensureBadge() {
 
   badge = document.createElement("div");
   badge.id = "claude-usage-badge";
-
+  badge.classList.add("cub-pos-bottom-right"); 
+  
   const label = document.createElement("div");
   label.className = "cub-floating-label";
   label.textContent = "Current session";
@@ -50,6 +51,25 @@ function ensureBadge() {
 
   document.documentElement.appendChild(badge);
   return badge;
+}
+
+function renderBadge() {
+  if (!usageData || !usageData.five_hour) return;
+
+  const badge = ensureBadge();
+  const percent = Math.round(usageData.five_hour.utilization);
+
+  badge.querySelector(".cub-percent-value").textContent = percent + "%";
+  badge.querySelector(".cub-fill").style.width = percent + "%";
+  badge.querySelector(".cub-reset").textContent = formatCountdown(
+    usageData.five_hour.resets_at
+  );
+
+  badge.classList.remove("cub-ok", "cub-warning", "cub-critical");
+  badge.classList.add(severityClass(percent));
+
+  applyVisibility();
+  applyPosition();
 }
 
 function renderBadge() {

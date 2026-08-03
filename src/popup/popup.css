@@ -1,17 +1,28 @@
+@import url('https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  width: 240px;
+  width: 280px;
   font-family: "Red Hat Text", -apple-system, sans-serif;
   background: #20201F;
   color: #ffffff;
 }
 
 .popup-container {
-  padding: 16px;
+  padding: 18px;
+}
+
+.popup-header {
+  margin-bottom: 18px;
+  text-align: center;
 }
 
 .popup-title {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   color: rgba(255, 255, 255, 0.95);
   margin-bottom: 2px;
@@ -19,25 +30,42 @@ body {
 
 .popup-subtitle {
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.5);
-  margin-bottom: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.45);
 }
 
-.toggle-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 0;
+.setting-block {
+  padding: 14px 0;
   border-top: 1px solid #2C2C2A;
 }
 
-.toggle-label {
+.setting-block:first-of-type {
+  padding-top: 0;
+  border-top: none;
+}
+
+.setting-label {
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+  display: block;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.setting-label-inline {
+  font-size: 13px;
+  font-weight: 600;
   color: rgba(255, 255, 255, 0.85);
 }
 
-/* switch estilo iOS/macOS */
+/* toggle switch */
 .switch {
   position: relative;
   display: inline-block;
@@ -65,8 +93,8 @@ body {
 .slider::before {
   content: "";
   position: absolute;
-  height: 18px;
-  width: 18px;
+  height: 16px;
+  width: 16px;
   left: 2px;
   bottom: 2px;
   background-color: #ffffff;
@@ -82,4 +110,48 @@ input:checked + .slider {
 
 input:checked + .slider::before {
   transform: translateX(16px);
+}
+
+/* grid de posição — cards centralizados, só texto */
+.position-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.position-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 16px 8px;
+  border-radius: 12px;
+
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid #2C2C2A;
+  color: rgba(255, 255, 255, 0.65);
+
+  font-family: "Red Hat Text", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+
+.position-card:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.position-card:active {
+  transform: scale(0.97);
+}
+
+.position-card.active {
+  background: rgba(217, 119, 87, 0.15);
+  border-color: #D97757;
+  color: #D97757;
 }

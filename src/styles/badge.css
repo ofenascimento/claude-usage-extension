@@ -3,8 +3,6 @@
 
 #claude-usage-badge {
   position: fixed;
-  bottom: 16px;
-  right: 16px;
   z-index: 999999;
   width: 220px;
   padding: 14px 16px;
@@ -20,6 +18,26 @@
   user-select: none;
 
   transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cub-pos-bottom-right {
+  bottom: 16px;
+  right: 16px;
+}
+
+.cub-pos-bottom-left {
+  bottom: 16px;
+  left: 60px;
+}
+
+.cub-pos-top-right {
+  top: 60px;
+  right: 16px;
+}
+
+.cub-pos-top-left {
+  top: 16px;
+  left: 60px;
 }
 
 .cub-floating-label {
@@ -88,7 +106,6 @@
   color: #ffffff;
 }
 
-/* botão de refresh — circular, só com ícone SVG */
 .cub-refresh-btn {
   pointer-events: auto;
   cursor: pointer;
@@ -136,12 +153,12 @@
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }
 }
 
-/* estados de severidade */
 .cub-warning .cub-fill {
   background: rgba(251, 146, 60, 0.9);
 }
